@@ -1,0 +1,605 @@
+/* ============================================================
+   FLASH ADS — DARK-ONLY THEME
+   ------------------------------------------------------------
+   Load AFTER style.css:
+
+     <link rel="stylesheet" href="style.css" />
+     <link rel="stylesheet" href="dark.css" />
+
+   Section 1 is the palette — change colours there and the whole
+   site follows. Sections 2+ are fixes that a colour token alone
+   cannot express, each explained where it appears.
+
+   This file contains NO layout. Spacing, sizing, grid and type
+   all stay in style.css, so the two versions cannot drift.
+   ============================================================ */
+
+/* ============================================================
+   1. PALETTE  <<<--- EDIT HERE
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Accent ----------------------------------------------- */
+  --color-button: #7c39fe;
+  --color-button-hover: #6a24ec;
+  --color-accent: #9159ff; /* lighter accent: icon circles, avatar */
+  --color-star: #fbbc05; /* Google review stars — keep Google gold */
+
+  /* --- Text -------------------------------------------------
+     Neutral greys, not blue-greys: the page is now a neutral
+     near-black, so tinted text would read as a colour cast. */
+  --color-heading: #f6f6f8;
+  --color-body: #9b9ba4;
+
+  /* --- Surfaces ---------------------------------------------
+     Every section background is the same #000101. Depth comes
+     from the BOXES sitting on it, which step up in lightness.
+     Sections 2 and 3 below route each rule to the right one. */
+  --color-background: #000; /* premium near-black base      */
+  --color-background-dark: #000; /* keep all bands continuous */
+  --color-surface: #121313; /* boxes on the body: step 1         */
+  --color-surface-2: #1c1d1d; /* boxes on boxes: step 2          */
+  --color-map-placeholder: #121313;
+
+  /* --- Text on dark / on accent -----------------------------
+     Deliberately NOT changed: these sit on dark or on the
+     accent colour, so they stay light in every theme. */
+  --color-on-dark: #ffffff;
+  --color-on-brand: #ffffff;
+
+  /* --- Translucent channels --------------------------------- */
+  --color-border: #82828c;
+  --rgb-on-dark: 255 255 255;
+  --rgb-border: 130 130 140; /* hairlines                        */
+  --rgb-glass: 255 255 255; /* see section 4 — the glass surfaces
+                               are also set explicitly, because
+                               style.css bakes in opaque alphas
+                               built for a white header          */
+  --rgb-shadow: 0 0 0;
+  --rgb-scrim: 0 1 1; /* footer photo wash                       */
+  --rgb-brand: 124 57 254; /* #7c39fe as channels (map dot halo) */
+  --rgb-accent-soft: 160 116 255; /* footer separator            */
+}
+
+/* ============================================================
+   2. SECTIONS -> FLAT BODY BLACK
+   ------------------------------------------------------------
+   In the light version these five sections are the WHITE bands,
+   so they read their fill from --color-surface. Here that token
+   means "a box lifted off the body", which they are not — they
+   are full-bleed sections. Left alone they would band the page
+   in grey instead of the flat #000101 you asked for.
+   ============================================================ */
+
+.trust,
+.approach,
+.case-studies,
+.faq,
+.expertise-cta {
+  background-color: var(--color-background);
+}
+
+/* ============================================================
+   3. BOXES -> LIGHTER THAN THE BODY
+   ------------------------------------------------------------
+   The mirror image of section 2. These are boxes, but they read
+   their fill from --color-background (the grey bands in the
+   light version) or --color-background-dark. Both are now
+   #000101, so without this they would be black on black and
+   disappear entirely.
+   ============================================================ */
+
+.project-slide,
+.project-slide__visual,
+.project-slide__meta,
+.proof-story,
+.results-carousel,
+.expertise-cta__inner {
+  background-color: var(--color-surface);
+}
+
+/* The dark bands built their card colours by mixing toward
+   white. Now that the bands are flat black, point them at the
+   elevation scale instead so every box lands on the same step. */
+.services {
+  --services-card-background: var(--color-surface);
+  --services-icon-background: var(--color-surface-2);
+}
+
+.testimonials {
+  --testimonials-card-background: var(--color-surface);
+}
+
+.contact-cta__inner {
+  border: 2px solid #27272a;
+  background-color: var(--color-surface);
+  background-image: url("assets/aheAncw9JosigfpfeCc2rEouIo.webp");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+/* ============================================================
+   4. GLASS HEADER
+   ------------------------------------------------------------
+   style.css fills the header with white at 0.43-0.90 alpha —
+   correct over a photo in the light version, but at that
+   opacity nothing shows through and it reads as a solid slab.
+   Real glass needs a LOW fill, a bright hairline, a top-edge
+   highlight and heavier blur, so the hero glow stays visible
+   through it. Those alphas are literals in style.css, so each
+   surface is restated here rather than retinted via a token.
+   ============================================================ */
+
+.site-header__inner {
+  border: 1px solid rgba(230, 230, 232, 0.3);
+  background-color: rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(20.1px);
+  backdrop-filter: blur(20.1px);
+}
+
+/* Nav items as plain white text: style.css draws them as pills
+   (border + fill + shadow + blur), so each of those has to be
+   cleared rather than just recoloured. */
+.primary-nav a {
+  border-color: transparent;
+  color: var(--color-on-dark);
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.primary-nav a:hover {
+  color: var(--color-on-dark);
+  background-color: transparent;
+  opacity: 0.72;
+}
+
+/* The current page keeps a cue, but as weight instead of a pill.
+   `transform: none` cancels the -2px lift style.css applies here,
+   which would otherwise leave this one item sitting permanently
+   higher than the rest of the row. */
+.primary-nav a[aria-current="page"] {
+  color: var(--color-on-dark);
+  background-color: transparent;
+  font-weight: 600;
+  transform: none;
+}
+
+/* ------------------------------------------------------------
+   STICKY HEADER
+   .site-header is positioned absolutely INSIDE .hero, so it
+   scrolls away with the hero — and `position: sticky` would not
+   help, because a sticky element can never travel outside its
+   parent. `fixed` lifts it out to the viewport instead.
+
+   .hero's `isolation: isolate` has to be released along with it:
+   it makes the hero a stacking context, which traps the header
+   inside. Later positioned sections (.services, .client-story,
+   .site-footer) would then paint straight over the header as
+   you scrolled past them, whatever z-index it carried.
+   ------------------------------------------------------------ */
+
+.hero {
+  isolation: auto;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 1000;
+}
+
+@media (max-width: 960px) {
+  .menu-toggle {
+    border-color: rgb(255 255 255 / 0.16);
+    color: var(--color-on-dark);
+    background: rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  /* The open menu sits over page content, not the hero glow, so
+     it needs a dark tinted glass to stay legible. */
+  .primary-nav {
+    border-color: rgb(255 255 255 / 0.12);
+    background-color: rgb(10 11 11 / 0.72);
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+}
+
+/* Same treatment for the pill floating over the map. */
+.local-reach__map-label {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--color-heading);
+  background-color: rgb(18 19 19 / 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ============================================================
+   5. LIGHT PILL BUTTONS
+   ------------------------------------------------------------
+   .button--header and .button--primary are white pills in the
+   light version, because they always sit on a DARK band (hero,
+   services, contact CTA) — in both versions. They read their
+   fill from --color-surface, which is a white card there but a
+   dark box here, so without this they collapse into the
+   background and lose all weight against the outline button
+   beside them. Their accent icon circles are untouched.
+   ============================================================ */
+
+.button--header,
+.button--primary,
+.button--secondary:hover {
+  border-color: var(--color-on-dark);
+  color: var(--color-background);
+  background-color: var(--color-on-dark);
+}
+
+.button--primary:hover,
+.button--header:hover {
+  color: var(--color-background);
+}
+
+/* ============================================================
+   6. CLIENT LOGOS
+   ------------------------------------------------------------
+   The logo files are dark ink drawn for white backgrounds, so
+   they vanish on a dark page. A CSS token cannot fix a PNG.
+
+   These files have NO transparency (opaque white / navy / black
+   backgrounds baked in):
+       ethic-immobilier.png   deriaz-sa-logo.jpeg
+       hls-infinity-logo.jpeg nouveaux-horizons-logo.png
+       sunukeur-logo.png
+
+   That rules out the usual `filter: invert()` trick — on those
+   five it produces a solid white rectangle, and on detailed
+   marks like the BNI badge it flattens all internal detail into
+   a blob. So each logo instead sits on a small white chip:
+   works with every file, and keeps each client real colours.
+   ============================================================ */
+
+/* `multiply` blends toward black — on a dark backdrop it erases
+   the logo entirely. Must be neutralised before anything else. */
+.proof-story__brand img {
+  mix-blend-mode: normal;
+}
+
+.trust__logo img,
+.project-slide__meta img,
+.proof-story__brand img,
+.proof-badge__bni {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.6rem;
+  background-color: #ffffff;
+}
+
+.trust__logo img {
+  max-height: 3.9rem;
+}
+
+/* The Google mark is multicolour on transparency and reads
+   correctly on dark, so it is deliberately left alone. */
+
+/* ALTERNATIVE — white silhouettes instead of chips. Only use
+   this once every logo above is re-exported as a transparent
+   PNG/SVG, otherwise the five opaque files become white blocks.
+   It also discards each client brand colour.
+
+.trust__logo img,
+.project-slide__meta img,
+.proof-story__brand img,
+.proof-badge__bni {
+  padding: 0;
+  background: none;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+*/
+
+/* ============================================================
+   7. GOOGLE MAPS EMBED
+   The embed renders a light map — a bright white rectangle on
+   an otherwise dark page. This filter approximates a dark map
+   without touching the embed.
+
+   PROPER FIX (better quality, needs an API key): use the Maps
+   JavaScript API with a dark style, or a Static Maps URL with
+   a `&style=` parameter, then delete this rule.
+   ============================================================ */
+
+.local-reach__map iframe {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+/* ============================================================
+   8. HERO BACKGROUND
+   ------------------------------------------------------------
+   Swaps the light version photo for the violet glow. Only the
+   image and its anchoring change — size/cover come from
+   style.css, so the hero keeps its existing behaviour.
+
+   `center top` (rather than the inherited `center`) keeps the
+   glow pinned to the top edge on wide, short viewports, where
+   `cover` scales by width and would otherwise crop the glow off.
+   ============================================================ */
+
+.hero {
+  background-color: var(--color-background);
+  background-image: url("assets/aheAncw9JosigfpfeCc2rEouIo.webp");
+  background-position: center top;
+}
+
+/* Match the body through most of the footer, then introduce the
+   violet glow only at its lower edge. This also removes the
+   light-theme footer photograph in the dark version. */
+.site-footer {
+  background-color: var(--color-background);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-background) 0%,
+    rgb(3 3 8) 73%,
+    rgb(55 20 125) 100%
+  );
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+/* ============================================================
+   9. HEADER SIZING + HEADER CTA
+   ------------------------------------------------------------
+   Comes last on purpose. Section 5 groups .button--header with
+   the white pills, which was right while it matched .button--
+   primary. It is now the accent button instead, so it is
+   re-declared here rather than pulled out of that group, and
+   the later rule wins.
+   ============================================================ */
+
+/* Tighter pill: less height and less inner padding, so the bar
+   sits lighter in its container. */
+.site-header__inner {
+  width: min(100% - (2 * var(--container-gutter)), 840px);
+  min-height: 64px;
+  padding: 0.3rem 0.45rem 0.3rem 0.9rem;
+}
+
+.site-header {
+  padding-block: 0.9rem;
+}
+
+.brand,
+.brand img {
+  width: 58px;
+}
+
+.primary-nav a {
+  padding: 0.5rem 0.85rem;
+}
+
+/* Accent CTA: purple fill, white label, white icon circle with a
+   purple arrow — the inverse of the icon treatment in style.css,
+   which paints a purple circle on a light button. */
+.button--header {
+  min-height: 2.8rem;
+  padding: 0.25rem 0.25rem 0.25rem 1.1rem;
+  gap: 0.65rem;
+  border-color: var(--color-button);
+  color: var(--color-on-brand);
+  background-color: var(--color-button);
+}
+
+.button--header:hover {
+  border-color: var(--color-button-hover);
+  color: var(--color-on-brand);
+  background-color: var(--color-button-hover);
+}
+
+.button--header .button__icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  color: var(--color-button);
+  background-color: var(--color-on-brand);
+}
+
+.button--header:hover .button__icon {
+  color: var(--color-button-hover);
+  background-color: var(--color-on-brand);
+}
+
+/* A fixed header floats over the page, so an anchor jump lands
+   its target underneath the bar. Offset the scroll stop by the
+   header height (3.5rem pill + 0.9rem padding top and bottom)
+   plus a little breathing room. */
+#accueil,
+#relations-clients,
+#services,
+#realisations {
+  scroll-margin-top: 6.5rem;
+}
+
+/* ============================================================
+   10. PREMIUM CONTENT ICONS
+   ------------------------------------------------------------
+   Content icon tiles use the supplied violet artwork and a soft
+   white border. The icon shapes use a white vertical gradient.
+   Button and CTA arrows are deliberately excluded.
+   ============================================================ */
+
+.advantage-card__icon,
+.service-card__top,
+.performance-card__icon,
+.testimonial-card__quote-icon,
+.team-metric__icon,
+.team-stat__icon,
+.faq-item__icon {
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.337);
+  background-color: rgb(55 20 125);
+  background-image: url("assets/icon-background-glow.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.advantage-card:nth-child(1) .advantage-card__icon,
+.service-card--seo .service-card__top,
+.performance-card:nth-child(1) .performance-card__icon,
+.team-metric:nth-child(1) .team-metric__icon {
+  --content-icon-mask: url("assets/service-shape-grid.svg");
+}
+
+.advantage-card:nth-child(2) .advantage-card__icon,
+.service-card--ads .service-card__top,
+.performance-card:nth-child(2) .performance-card__icon,
+.team-metric:nth-child(2) .team-metric__icon {
+  --content-icon-mask: url("assets/service-shape-triangle.svg");
+}
+
+.service-card--content .service-card__top {
+  --content-icon-mask: url("assets/service-shape-hourglass.svg");
+}
+
+.service-card--web .service-card__top {
+  --content-icon-mask: url("assets/service-shape-moon.svg");
+}
+
+.advantage-card:nth-child(3) .advantage-card__icon,
+.service-card--brand .service-card__top,
+.performance-card:nth-child(3) .performance-card__icon,
+.team-metric:nth-child(3) .team-metric__icon {
+  --content-icon-mask: url("assets/service-shape-star.svg");
+}
+
+.advantage-card__icon img,
+.service-card__top img,
+.performance-card__icon img,
+.team-metric__icon img {
+  display: none;
+}
+
+.advantage-card__icon::after,
+.service-card__top::after,
+.performance-card__icon::after,
+.team-metric__icon::after {
+  width: 50%;
+  height: 50%;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.8) 0%,
+    rgb(255 255 255) 20%
+  );
+  content: "";
+  -webkit-mask: var(--content-icon-mask) center / contain no-repeat;
+  mask: var(--content-icon-mask) center / contain no-repeat;
+}
+
+.testimonial-card__quote-icon {
+  --content-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M5 10.5C5 7.46 6.62 5.2 9.72 4l.9 1.8C8.74 6.7 8 7.85 7.9 9.1H11v6.4H5v-5Zm9 0c0-3.04 1.62-5.3 4.72-6.5l.9 1.8c-1.88.9-2.62 2.05-2.72 3.3H20v6.4h-6v-5Z'/%3E%3C/svg%3E");
+}
+
+.testimonial-card__quote-icon svg {
+  display: none;
+}
+
+.testimonial-card__quote-icon::after {
+  width: 1.45rem;
+  height: 1.2rem;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.8) 0%,
+    rgb(255 255 255) 20%
+  );
+  content: "";
+  -webkit-mask: var(--content-icon-mask) center / contain no-repeat;
+  mask: var(--content-icon-mask) center / contain no-repeat;
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  background-color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.8) 0%,
+    rgb(255 255 255) 20%
+  );
+}
+
+/* ============================================================
+   11. PREMIUM AMBIENT GLOWS
+   ------------------------------------------------------------
+   A small number of low-opacity glows creates depth without
+   turning every section into a separate coloured band.
+   ============================================================ */
+
+html,
+body {
+  background-color: #000;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Agenly keeps the page colour on one outer wrapper. Its
+   individual sections are transparent, allowing an absolute
+   glow from one section to remain visible beneath the next. */
+.trust,
+.approach,
+.client-story,
+.services,
+.contact-cta,
+.case-studies,
+.performance,
+.testimonials,
+.team-section,
+.faq,
+.local-reach,
+.expertise-cta {
+  background-color: transparent;
+  background-image: none;
+}
+
+.approach,
+.services,
+.contact-cta,
+.testimonials,
+.team-section,
+.faq {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Real DOM glow element based on the Framer reference. It is
+   anchored below each section, clipped by that section, and
+   stays underneath all content. */
+.section-ambient-glow {
+  position: absolute;
+  z-index: 1;
+  bottom: -192px;
+  left: -10%;
+  width: 120%;
+  height: 35.1485vh;
+  overflow: hidden;
+  flex: none;
+  background: radial-gradient(50% 50%, rgb(55 20 125) 0%, rgb(10 10 10 / 0) 100%);
+  filter: blur(57px);
+  pointer-events: none;
+  will-change: var(--framer-will-change-effect-override, transform);
+}
+
+.approach__inner,
+.services__inner,
+.contact-cta__inner,
+.testimonials__inner,
+.team-section__inner,
+.faq__inner {
+  position: relative;
+  z-index: 2;
+}
