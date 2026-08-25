@@ -21,6 +21,11 @@
 :root {
   color-scheme: dark;
 
+  /* Keep every standard site container exactly 48px from the
+     left and right viewport edges, including wide screens. */
+  --container-width: 100%;
+  --container-gutter: 48px;
+
   /* --- Accent ----------------------------------------------- */
   --color-button: #7c39fe;
   --color-button-hover: #6a24ec;
@@ -61,6 +66,18 @@
   --rgb-scrim: 0 1 1; /* footer photo wash                       */
   --rgb-brand: 124 57 254; /* #7c39fe as channels (map dot halo) */
   --rgb-accent-soft: 160 116 255; /* footer separator            */
+}
+
+@media (max-width: 960px) {
+  :root {
+    --container-gutter: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --container-gutter: 20px;
+  }
 }
 
 /* ============================================================
@@ -336,6 +353,16 @@
   background-position: center top;
 }
 
+@media (min-width: 961px) {
+  .hero__content {
+    width: 80%;
+  }
+
+  .hero h1 {
+    font-size: 75px;
+  }
+}
+
 /* Match the body through most of the footer, then introduce the
    violet glow only at its lower edge. This also removes the
    light-theme footer photograph in the dark version. */
@@ -408,6 +435,10 @@
   font-size: 1rem;
 }
 
+.approach__summary {
+  padding-top: 0;
+}
+
 /* Accent CTA: purple fill, white label, white icon circle with a
    purple arrow — the inverse of the icon treatment in style.css,
    which paints a purple circle on a light button. */
@@ -452,8 +483,9 @@
 /* ============================================================
    10. PREMIUM CONTENT ICONS
    ------------------------------------------------------------
-   Content icon tiles use the supplied violet artwork and a soft
-   white border. The icon shapes use a white vertical gradient.
+   Content icon tiles use the supplied violet artwork without an
+   outline. Their icon shapes stay white unless a section-specific
+   exception below deliberately reverses that treatment.
    Button and CTA arrows are deliberately excluded.
    ============================================================ */
 
@@ -465,7 +497,7 @@
 .team-stat__icon,
 .faq-item__icon {
   box-sizing: border-box;
-  border: 1px solid rgba(255, 255, 255, 0.337);
+  border: 0;
   background-color: rgb(55 20 125);
   background-image: url("assets/aheAncw9JosigfpfeCc2rEouIo.webp");
   background-repeat: no-repeat;
@@ -573,6 +605,18 @@
   mask: var(--content-icon-mask) center / contain no-repeat;
 }
 
+/* Only the three icons in the agency-advantages section reverse
+   the shared treatment: white box with a violet textured shape. */
+.advantage-card__icon {
+  background-color: #fff;
+  background-image: none;
+}
+
+.advantage-card__icon::after {
+  background: rgb(55 20 125) url("assets/aheAncw9JosigfpfeCc2rEouIo.webp") center / cover
+    no-repeat;
+}
+
 .testimonial-card__quote-icon {
   --content-icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z'/%3E%3C/svg%3E");
   border-color: rgb(255 255 255 / 0.22);
@@ -604,12 +648,17 @@
 
 .faq-item__icon::before,
 .faq-item__icon::after {
-  background-color: transparent;
-  background-image: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.8) 0%,
-    rgb(255 255 255) 20%
-  );
+  background-color: rgb(55 20 125);
+  background-image: url("assets/aheAncw9JosigfpfeCc2rEouIo.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.faq-item__icon {
+  background-color: #fff;
+  background-image: none;
+  border-radius: 50%;
 }
 
 /* ============================================================
@@ -624,6 +673,7 @@ body {
   background-color: #000;
 }
 
+html,
 body {
   overflow-x: clip;
 }
@@ -666,12 +716,17 @@ body {
   z-index: 1;
   bottom: -192px;
   left: -10%;
-  width: 120%;
-  height: 35.1485vh;
+  width: 2000%;
+  height: 31rem;
   overflow: hidden;
   flex: none;
-  background: radial-gradient(50% 50%, rgb(55 20 125) 0%, rgb(10 10 10 / 0) 100%);
-  filter: blur(57px);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(124 57 254 / 64%) 0%,
+    rgb(55 20 125 / 0.3) 34%,
+    rgb(0 0 0 / 0) 74%
+  );
+  filter: blur(100px);
   pointer-events: none;
   will-change: var(--framer-will-change-effect-override, transform);
 }
@@ -698,7 +753,7 @@ body {
   min-height: 0;
   padding-block: clamp(6rem, 9vw, 8rem);
   color: #3f3f46;
-  background-color: #fff;
+  background-color: var(--color-background);
   background-image: none;
 }
 
@@ -708,8 +763,12 @@ body {
   grid-template-columns: minmax(0, 0.9fr) minmax(30rem, 1.1fr);
   align-items: start;
   height: auto;
-  padding-block: 0;
+  padding: clamp(3rem, 5vw, 5rem);
   gap: clamp(4rem, 7vw, 7rem);
+  border: 0;
+  border-radius: 3rem;
+  background-color: #fff;
+  box-shadow: 0 1.25rem 3.5rem rgb(24 24 27 / 0.08);
 }
 
 .client-story__content {
@@ -866,6 +925,11 @@ body {
     padding-block: 4.5rem;
   }
 
+  .client-story__inner {
+    padding: 1.5rem;
+    border-radius: 1.75rem;
+  }
+
   .client-story__content h3 {
     font-size: clamp(2.25rem, 11vw, 2.75rem);
   }
@@ -915,24 +979,40 @@ body {
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: end;
+  align-items: start;
   height: auto;
   min-height: 100svh;
   padding-top: 10rem;
   padding-bottom: clamp(3.5rem, 6vh, 5rem);
-  gap: clamp(4rem, 6vw, 6rem);
+  gap: clamp(2.5rem, 5vh, 4rem);
 }
 
 .hero__trust {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.25rem 0;
+  padding: 0;
+  column-gap: clamp(2rem, 4vw, 4rem);
+  border-top: 0;
   border-left: 0;
 }
 
+.hero__trust-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 .hero__trust h2 {
-  margin-bottom: 1.35rem;
+  margin-bottom: 0;
   color: var(--color-on-dark);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 500;
@@ -944,7 +1024,7 @@ body {
   display: flex;
   width: fit-content;
   align-items: center;
-  margin-top: 1.4rem;
+  margin-top: 0;
   gap: 1.25rem;
 }
 
@@ -982,7 +1062,9 @@ body {
 }
 
 .hero__partners {
+  width: 100%;
   min-width: 0;
+  align-self: center;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
@@ -1035,24 +1117,25 @@ body {
 
 @keyframes hero-partner-marquee {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
 @media (max-width: 960px) {
   .hero__inner {
-    grid-template-columns: 1fr;
     gap: 3.25rem;
   }
 
   .hero__trust {
-    padding: 2rem 0 0;
-    border-top: 1px solid rgb(255 255 255 / 0.18);
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 0;
+    gap: 1.75rem;
     border-left: 0;
   }
 
   .hero__trust-intro {
-    display: block;
+    display: flex;
   }
 }
 
@@ -1066,11 +1149,13 @@ body {
 
   .hero__trust {
     margin: 0;
-    padding-top: 1.5rem;
+    padding-top: 0;
   }
 
   .hero__trust-intro {
-    display: block;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .hero__trust h2 {
@@ -1079,7 +1164,7 @@ body {
 
   .hero__proof {
     flex-wrap: wrap;
-    margin-top: 1.25rem;
+    margin-top: 0;
   }
 
   .hero__partner-list li {
@@ -1118,6 +1203,75 @@ body {
   font-weight: 400;
 }
 
+/* All semantic headings use the same regular weight in dark mode,
+   including component headings with more specific shared rules. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+
+/* Keep every two-column section introduction aligned from the same
+   top edge. The heading and supporting copy both remain left-aligned. */
+.approach__top,
+.services__intro,
+.case-studies__intro,
+.performance__intro,
+.testimonials__intro {
+  align-items: start;
+  justify-items: start;
+}
+
+.approach__top > *,
+.services__intro > *,
+.case-studies__intro > *,
+.performance__intro > *,
+.testimonials__intro > * {
+  justify-self: start;
+  text-align: left;
+}
+
+/* This large proof result is semantic strong text rather than an
+   h1-h6 element, but visually functions as a display heading. */
+.proof-story__result > strong {
+  font-weight: 400;
+}
+
+/* The two carousel labels are removed on the dark page. Keep the
+   controls right-aligned and bring both carousels closer to the
+   section title and description. */
+.project-showcase,
+.proof-stories {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.case-studies__toolbar {
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.case-studies__summary {
+  display: flex;
+  max-width: 34rem;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.case-studies__summary > p {
+  color: var(--color-body);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.case-studies__summary .button {
+  margin-top: 0;
+}
+
 .proof-story blockquote::before {
   display: block;
   width: 2rem;
@@ -1149,8 +1303,8 @@ body {
   color: #b8b8bf;
 }
 
-/* Use a crisp vector arrow instead of the uneven text glyph in
-   the local-reach chips. It stays white in every chip state. */
+/* Use a crisp white vector arrow instead of the uneven text glyph
+   in the local-reach chips. */
 .local-reach__stickers a > span:last-child {
   display: block;
   width: 0.9rem;
@@ -1164,6 +1318,11 @@ body {
 }
 
 .local-reach__stickers a:hover > span:last-child {
+  color: #fff;
+}
+
+.expertise-cta__links a > span:last-child,
+.expertise-cta__links a:hover > span:last-child {
   color: #fff;
 }
 
@@ -1201,30 +1360,107 @@ body {
 
 .approach::after,
 .services::after,
-.contact-cta::after,
 .case-studies::after,
 .performance::after,
 .testimonials::after,
 .team-section::after,
-.faq::after,
-.local-reach::after {
+.faq::after {
   position: absolute;
   z-index: 1;
   bottom: -4rem;
   left: 50%;
-  width: min(92vw, 90rem);
-  height: 8rem;
+  width: 2000%;
+  height: 31rem;
   background: radial-gradient(
     ellipse at center,
-    rgb(124 57 254 / 0.42) 0%,
+    rgb(124 57 254 / 64%) 0%,
     rgb(55 20 125 / 0.3) 34%,
     rgb(0 0 0 / 0) 74%
   );
   content: "";
-  filter: blur(34px);
+  filter: blur(100px);
   opacity: 0.9;
   pointer-events: none;
   transform: translateX(-50%);
+}
+
+/* Keep the local-reach section clean and compact, then move its
+   ambient light into the centre of the final expertise CTA. */
+.local-reach {
+  padding-bottom: 0;
+}
+
+.expertise-cta {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  overflow: visible;
+}
+
+.expertise-cta::before {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 2000%;
+  height: 31rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(124 57 254 / 64%) 0%,
+    rgb(55 20 125 / 0.3) 34%,
+    rgb(0 0 0 / 0) 74%
+  );
+  content: "";
+  filter: blur(100px);
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.expertise-cta__inner {
+  z-index: 2;
+}
+
+.site-footer__inner {
+  padding-top: 0;
+}
+
+/* The advantages/client-story boundary needs one glow that spans
+   both sections. A glow owned only by .approach is painted beneath
+   the following section and appears sharply cut at the boundary. */
+.approach::after {
+  display: none;
+}
+
+.client-story {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.client-story::before {
+  position: absolute;
+  z-index: 1;
+  top: -6rem;
+  left: 50%;
+  width: 2000%;
+  height: 31rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(124 57 254 / 64%) 0%,
+    rgb(55 20 125 / 0.3) 34%,
+    rgb(0 0 0 / 0) 74%
+  );
+  content: "";
+  filter: blur(100px);
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.client-story__inner {
+  position: relative;
+  z-index: 2;
 }
 
 .approach__inner,
@@ -1286,35 +1522,108 @@ body {
   color: #27272a;
 }
 
-/* Arrow-free gradient treatment for every primary button. */
+/* Unified purple pill treatment for every CTA button variation. */
+.button--header,
 .button--primary,
-.button--primary:hover {
+.button--secondary,
+.button--accent,
+.button--header:hover,
+.button--primary:hover,
+.button--secondary:hover,
+.button--accent:hover {
+  border-color: var(--color-button);
+  border-radius: 99px;
+  color: var(--color-on-brand);
+  background-color: var(--color-button);
+  background-image: none;
+  box-shadow: none;
+}
+
+.button--primary,
+.button--secondary {
   min-height: 3.75rem;
   justify-content: center;
-  padding: 0.95rem 1.5rem;
-  gap: 0;
-  border: 3px solid rgb(255 255 255 / 0.15);
+  padding: 0.45rem 0.45rem 0.45rem 1.5rem;
+  gap: 0.9rem;
+}
+
+.button--header:hover,
+.button--primary:hover,
+.button--secondary:hover,
+.button--accent:hover {
+  border-color: var(--color-button-hover);
+  color: var(--color-on-brand);
+  background-color: var(--color-button-hover);
+}
+
+.button.button--header .button__icon,
+.button.button--primary .button__icon,
+.button.button--accent .button__icon {
+  display: grid;
+  color: var(--color-button);
+  background-color: var(--color-on-brand);
+}
+
+.button.button--header:hover .button__icon,
+.button.button--primary:hover .button__icon,
+.button.button--accent:hover .button__icon {
+  color: var(--color-button-hover);
+  background-color: var(--color-on-brand);
+  transform: rotate(0deg);
+}
+
+.button--secondary .button__arrow {
+  order: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.75rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: var(--color-button);
+  background-color: var(--color-on-brand);
+  transform: rotate(-45deg);
+  transition: transform 180ms ease;
+}
+
+.button--secondary:hover .button__arrow {
+  color: var(--color-button-hover);
+  transform: rotate(-90deg);
+}
+
+/* Keep the hero's "Voir nos projets" action as the secondary
+   outlined variation instead of the solid purple CTA. */
+.button--secondary,
+.button--secondary:hover {
+  padding: 0.75rem 1.5rem;
+  gap: 0.75rem;
+  border-color: rgb(255 255 255 / 0.7);
   border-radius: 99px;
-  color: #fff;
+  color: var(--color-on-dark);
+  background-color: rgb(255 255 255 / 0.08);
+  background-image: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-on-dark);
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.button--secondary .button__arrow {
+  order: initial;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border-radius: 0;
+  color: currentColor;
   background-color: transparent;
-  background-image: linear-gradient(
-    180deg,
-    var(--color-button-hover) 0%,
-    var(--color-accent) 100%
-  );
-  box-shadow: 0 0 0 0 rgb(var(--rgb-brand) / 0.3);
+  transform: none;
 }
 
-.button--primary .button__icon {
-  display: none;
-}
-
-.button--primary:hover {
-  background-image: linear-gradient(
-    180deg,
-    var(--color-button) 0%,
-    var(--color-accent) 100%
-  );
+.button--secondary:hover .button__arrow {
+  color: currentColor;
+  transform: translateX(0.2rem);
 }
 
 /* On desktop the expertise image should fill the card's inner row.
@@ -1348,9 +1657,12 @@ body {
     padding-block: 4rem;
   }
 
+  .local-reach {
+    padding-bottom: 0;
+  }
+
   .approach::after,
   .services::after,
-  .contact-cta::after,
   .case-studies::after,
   .performance::after,
   .testimonials::after,
@@ -1358,8 +1670,14 @@ body {
   .faq::after,
   .local-reach::after {
     bottom: -3rem;
-    height: 6rem;
-    filter: blur(28px);
+    height: 31rem;
+    filter: blur(100px);
+  }
+
+  .client-story::before {
+    top: -4rem;
+    height: 31rem;
+    filter: blur(100px);
   }
 }
 

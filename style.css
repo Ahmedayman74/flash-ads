@@ -332,10 +332,6 @@ a {
   padding-bottom: clamp(4rem, 8vh, 7rem);
 }
 
-.hero__content {
-  width: min(100%, 61rem);
-}
-
 .hero__eyebrow {
   display: inline-flex;
   width: fit-content;
@@ -354,7 +350,6 @@ a {
 }
 
 .hero h1 {
-  max-width: 59rem;
   color: var(--color-on-dark);
   font-size: 65px;
   font-weight: 500;
