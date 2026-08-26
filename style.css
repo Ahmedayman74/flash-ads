@@ -3118,6 +3118,10 @@ a {
   }
 
   .hero__actions {
+    display: inline-grid;
+    width: fit-content;
+    max-width: 100%;
+    grid-template-columns: max-content;
     align-items: stretch;
     margin-top: 1.75rem;
     gap: 0.65rem;
@@ -3125,11 +3129,17 @@ a {
 
   .button--primary,
   .button--secondary {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
   }
 
   .button--primary {
-    justify-content: space-between;
+    justify-content: center;
+  }
+
+  .hero__actions .button--primary,
+  .hero__actions .button--secondary {
+    width: 100%;
   }
 
   .trust {
@@ -3188,8 +3198,9 @@ a {
   }
 
   .button--accent {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
   }
 
   .advantages {
@@ -3338,9 +3349,10 @@ a {
   }
 
   .proof-story__result {
-    min-height: 13rem;
-    padding-bottom: 2rem;
-    gap: 2.25rem;
+    min-height: 0;
+    justify-content: flex-start;
+    padding-bottom: 1.5rem;
+    gap: 1.5rem;
   }
 
   .proof-story__result strong {
@@ -3348,16 +3360,20 @@ a {
   }
 
   .proof-story blockquote {
-    padding-top: 2.5rem;
+    justify-content: flex-start;
+    padding-top: 1.5rem;
+    gap: 1.5rem;
   }
 
   .proof-story blockquote > p {
+    margin-top: 0;
     line-height: 1.62;
   }
 
   .proof-story blockquote footer {
     align-items: flex-start;
     flex-direction: column;
+    margin-top: 0;
     gap: 0.2rem;
   }
 
@@ -3370,8 +3386,8 @@ a {
   }
 
   .case-studies__footer .button--accent {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    justify-content: center;
   }
 
   .performance {
@@ -3398,12 +3414,12 @@ a {
   }
 
   .performance-card__metric {
-    margin-top: 3.5rem;
+    margin-top: 0;
   }
 
   .performance__copy .button--accent {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    justify-content: center;
   }
 
   .testimonials {
@@ -3448,8 +3464,8 @@ a {
   }
 
   .team-section__content .button--accent {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    justify-content: center;
   }
 
   .team-section__visual {
@@ -3605,8 +3621,9 @@ a {
   }
 
   .expertise-cta__button {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: center;
   }
 
   .expertise-cta__media {
@@ -3651,6 +3668,21 @@ a {
 
   .site-footer__wordmark {
     margin-top: 3rem;
+  }
+
+  .hero__eyebrow,
+  .approach__eyebrow,
+  .client-story__eyebrow,
+  .services__eyebrow,
+  .contact-cta__eyebrow,
+  .case-studies__eyebrow,
+  .performance__eyebrow,
+  .testimonials__eyebrow,
+  .team-section__eyebrow,
+  .faq__eyebrow,
+  .local-reach__eyebrow {
+    padding: 15px;
+    font-size: 14px;
   }
 
 }

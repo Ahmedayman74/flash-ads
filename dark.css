@@ -48,6 +48,12 @@
   --color-surface-2: #1c1d1d; /* boxes on boxes: step 2          */
   --color-map-placeholder: #121313;
 
+  /* Bright editorial surfaces. A restrained violet cast keeps
+     the light breaks connected to the brand without using pure white. */
+  --color-light-surface: #f5f2fa;
+  --color-light-raised: #fbf9fe;
+  --color-light-border: #dcd5e7;
+
   /* --- Text on dark / on accent -----------------------------
      Deliberately NOT changed: these sit on dark or on the
      accent colour, so they stay light in every theme. */
@@ -139,30 +145,26 @@
 }
 
 /* ============================================================
-   4. GLASS HEADER
+   4. SOFT LIGHT HEADER
    ------------------------------------------------------------
-   style.css fills the header with white at 0.43-0.90 alpha —
-   correct over a photo in the light version, but at that
-   opacity nothing shows through and it reads as a solid slab.
-   Real glass needs a LOW fill, a bright hairline, a top-edge
-   highlight and heavier blur, so the hero glow stays visible
-   through it. Those alphas are literals in style.css, so each
-   surface is restated here rather than retinted via a token.
+   The dark wordmark and navigation sit on the same lavender-
+   white surface used by the two editorial panels below.
    ============================================================ */
 
 .site-header__inner {
-  border: 1px solid rgba(230, 230, 232, 0.3);
-  background-color: rgba(0, 0, 0, 0.12);
-  -webkit-backdrop-filter: blur(20.1px);
-  backdrop-filter: blur(20.1px);
+  border: 1px solid var(--color-light-border);
+  background-color: var(--color-light-surface);
+  box-shadow: 0 0.75rem 2.5rem rgb(55 20 125 / 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-/* Nav items as plain white text: style.css draws them as pills
+/* Nav items as plain dark text: style.css draws them as pills
    (border + fill + shadow + blur), so each of those has to be
    cleared rather than just recoloured. */
 .primary-nav a {
   border-color: transparent;
-  color: var(--color-on-dark);
+  color: #1b1526;
   background: transparent;
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -170,9 +172,9 @@
 }
 
 .primary-nav a:hover {
-  color: var(--color-on-dark);
+  color: #5722a8;
   background-color: transparent;
-  opacity: 0.72;
+  opacity: 1;
 }
 
 /* The current page keeps a cue, but as weight instead of a pill.
@@ -180,7 +182,7 @@
    which would otherwise leave this one item sitting permanently
    higher than the rest of the row. */
 .primary-nav a[aria-current="page"] {
-  color: var(--color-on-dark);
+  color: #171020;
   background-color: transparent;
   font-weight: 600;
   transform: none;
@@ -211,21 +213,20 @@
 
 @media (max-width: 960px) {
   .menu-toggle {
-    border-color: rgb(255 255 255 / 0.16);
-    color: var(--color-on-dark);
-    background: rgb(255 255 255 / 0.08);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    backdrop-filter: blur(16px) saturate(160%);
+    border-color: var(--color-light-border);
+    color: #1b1526;
+    background: var(--color-light-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
-  /* The open menu sits over page content, not the hero glow, so
-     it needs a dark tinted glass to stay legible. */
+  /* Carry the same light surface into the open mobile menu. */
   .primary-nav {
-    border-color: rgb(255 255 255 / 0.12);
-    background-color: rgb(10 11 11 / 0.72);
-    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
+    border-color: var(--color-light-border);
+    background-color: var(--color-light-surface);
+    box-shadow: 0 1.5rem 3rem rgb(55 20 125 / 0.24);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -338,19 +339,37 @@
 /* ============================================================
    8. HERO BACKGROUND
    ------------------------------------------------------------
-   Swaps the light version photo for the violet glow. Only the
-   image and its anchoring change — size/cover come from
-   style.css, so the hero keeps its existing behaviour.
-
-   `center top` (rather than the inherited `center`) keeps the
-   glow pinned to the top edge on wide, short viewports, where
-   `cover` scales by width and would otherwise crop the glow off.
+   Uses the supplied violet-to-black gradient as a separate
+   pseudo-element so its offset and scale can be tuned without
+   moving the hero content or changing the hero's black canvas.
    ============================================================ */
 
 .hero {
+  --hero-background-top: -25%;
+  --hero-background-left: 50%;
+  --hero-background-width: 100%;
+  --hero-background-height: 100%;
+
   background-color: var(--color-background);
-  background-image: url("assets/aheAncw9JosigfpfeCc2rEouIo.webp");
-  background-position: center top;
+  background-image: none;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: 0;
+  top: var(--hero-background-top);
+  left: var(--hero-background-left);
+  width: var(--hero-background-width);
+  height: var(--hero-background-height);
+  background: url("assets/hero-background-purple-v4.png") top center / cover no-repeat;
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 961px) {
@@ -765,10 +784,10 @@ body {
   height: auto;
   padding: clamp(3rem, 5vw, 5rem);
   gap: clamp(4rem, 7vw, 7rem);
-  border: 0;
+  border: 1px solid var(--color-light-border);
   border-radius: 3rem;
-  background-color: #fff;
-  box-shadow: 0 1.25rem 3.5rem rgb(24 24 27 / 0.08);
+  background-color: var(--color-light-surface);
+  box-shadow: 0 1.25rem 3.5rem rgb(55 20 125 / 0.12);
 }
 
 .client-story__content {
@@ -782,7 +801,7 @@ body {
 .client-story__eyebrow {
   margin-bottom: 1.5rem;
   padding: 6px 12px;
-  border: 1px solid #d9d9df;
+  border: 1px solid var(--color-light-border);
   border-radius: 999px;
   color: #18181b;
   background-color: transparent;
@@ -892,7 +911,7 @@ body {
   overflow: hidden;
   border: 1px solid #e4e4e7;
   border-radius: 1rem;
-  background-color: #fff;
+  background-color: var(--color-light-raised);
 }
 
 .result-card__image img {
@@ -967,9 +986,9 @@ body {
 /* ============================================================
    13. HERO TRUST INTEGRATION
    ------------------------------------------------------------
-   Google and BNI sit below the trust heading inside the hero.
-   Client marks use transparent sources and render as restrained
-   white silhouettes—no chips, cards, or separate trust band.
+   The trust heading spans the section. Google, BNI, and client
+   marks then share one centered row with consistent logo slots.
+   Client marks render as restrained white silhouettes.
    ============================================================ */
 
 .hero {
@@ -991,33 +1010,37 @@ body {
 }
 
 .hero__trust {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: center;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
   width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
-  column-gap: clamp(2rem, 4vw, 4rem);
+  gap: 1.35rem;
   border-top: 0;
   border-left: 0;
 }
 
-.hero__trust-intro {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
 .hero__trust h2 {
+  width: 100%;
   margin-bottom: 0;
   color: var(--color-on-dark);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  text-align: left;
+}
+
+.hero__trust-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  column-gap: clamp(2rem, 4vw, 4rem);
 }
 
 .hero__proof {
@@ -1095,9 +1118,9 @@ body {
 
 .hero__partner-list li {
   display: flex;
-  width: 5.25rem;
-  height: 3rem;
-  flex: 0 0 5.25rem;
+  width: 7rem;
+  height: 3.5rem;
+  flex: 0 0 7rem;
   align-items: center;
   justify-content: center;
 }
@@ -1105,8 +1128,8 @@ body {
 .hero__partner-list img {
   display: block;
   width: auto;
-  max-width: 100%;
-  max-height: 2.35rem;
+  max-width: 88%;
+  max-height: 2.4rem;
   padding: 0;
   border-radius: 0;
   background: none;
@@ -1126,16 +1149,13 @@ body {
     gap: 3.25rem;
   }
 
-  .hero__trust {
+  .hero__trust-row {
     grid-template-columns: 1fr;
-    align-items: start;
-    padding: 0;
     gap: 1.75rem;
-    border-left: 0;
   }
 
-  .hero__trust-intro {
-    display: flex;
+  .hero__proof {
+    justify-self: center;
   }
 }
 
@@ -1152,18 +1172,13 @@ body {
     padding-top: 0;
   }
 
-  .hero__trust-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
   .hero__trust h2 {
     font-size: 1.125rem;
   }
 
   .hero__proof {
     flex-wrap: wrap;
+    justify-content: center;
     margin-top: 0;
   }
 
@@ -1247,6 +1262,10 @@ h6 {
 .project-showcase,
 .proof-stories {
   margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.proof-stories__track {
+  gap: clamp(1rem, 1.5vw, 1.5rem);
 }
 
 .case-studies__toolbar {
@@ -1477,15 +1496,15 @@ h6 {
 }
 
 /* Team section: keep the page canvas dark and lift only the main
-   content panel. Floating metrics use a separate grey elevation. */
+   content panel. The same soft light palette links both breaks. */
 .team-section {
   color: #5f5f68;
 }
 
 .team-section__inner {
-  border: 0;
-  background-color: #fff;
-  box-shadow: 0 1.25rem 3.5rem rgb(24 24 27 / 0.08);
+  border: 1px solid var(--color-light-border);
+  background-color: var(--color-light-surface);
+  box-shadow: 0 1.25rem 3.5rem rgb(55 20 125 / 0.12);
 }
 
 .team-section__content {
@@ -1493,7 +1512,7 @@ h6 {
 }
 
 .team-section__eyebrow {
-  border-color: #d0d0d6;
+  border-color: var(--color-light-border);
   color: #18181b;
 }
 
@@ -1506,9 +1525,9 @@ h6 {
 }
 
 .team-metric {
-  border: 0;
+  border: 1px solid #e7e0ef;
   color: #18181b;
-  background-color: #fff;
+  background-color: var(--color-light-raised);
   box-shadow:
     0 1.25rem 2.75rem rgb(24 24 27 / 0.18),
     0 0.25rem 0.75rem rgb(24 24 27 / 0.1);
@@ -1681,6 +1700,106 @@ h6 {
   }
 }
 
+/* Keep the Services glow inside the section instead of anchoring
+   it to the lower boundary like the other transition glows. */
+.services::after {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Premium glow rhythm from case studies onward: fewer accents,
+   asymmetric pools of light, and more negative space between them. */
+.performance::after,
+.team-section::after {
+  display: none;
+}
+
+.case-studies::after {
+  bottom: -8rem;
+  left: 38%;
+  width: min(82vw, 72rem);
+  height: 29rem;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    rgb(124 57 254 / 0.58) 0%,
+    rgb(78 35 168 / 0.26) 36%,
+    rgb(0 0 0 / 0) 78%
+  );
+  filter: blur(78px);
+  opacity: 0.78;
+  transform: translateX(-50%);
+}
+
+.testimonials::after {
+  right: -6rem;
+  bottom: -7rem;
+  left: auto;
+  width: min(72vw, 64rem);
+  height: 32rem;
+  background: radial-gradient(
+    ellipse at 68% 48%,
+    rgb(145 89 255 / 0.5) 0%,
+    rgb(55 20 125 / 0.22) 39%,
+    rgb(0 0 0 / 0) 79%
+  );
+  filter: blur(88px);
+  opacity: 0.72;
+  transform: none;
+}
+
+/* One restrained accent remains across the final four sections.
+   The final Expertise section deliberately has no glow. */
+.faq::after {
+  display: block;
+  top: -5rem;
+  bottom: auto;
+  left: -7rem;
+  width: min(82vw, 76rem);
+  height: 21rem;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(124 57 254 / 0.42) 0%,
+    rgb(55 20 125 / 0.17) 40%,
+    rgb(0 0 0 / 0) 77%
+  );
+  filter: blur(68px);
+  opacity: 0.66;
+  transform: none;
+}
+
+.expertise-cta::before {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .case-studies::after {
+    bottom: -5rem;
+    left: -7rem;
+    width: min(118vw, 34rem);
+    height: 23rem;
+    filter: blur(60px);
+    transform: none;
+  }
+
+  .testimonials::after {
+    right: -10rem;
+    bottom: -6rem;
+    width: min(124vw, 36rem);
+    height: 25rem;
+    filter: blur(66px);
+  }
+
+  .faq::after {
+    top: -3rem;
+    left: -9rem;
+    width: min(145vw, 40rem);
+    height: 17rem;
+    filter: blur(54px);
+  }
+
+}
+
 /* Let the project carousel break out to the right edge while its
    left edge remains aligned with the section container. */
 @media (min-width: 961px) {
@@ -1699,5 +1818,22 @@ h6 {
 
   .project-showcase .project-slide {
     flex-basis: calc(66.6667% - 0.6667rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__eyebrow,
+  .approach__eyebrow,
+  .client-story__eyebrow,
+  .services__eyebrow,
+  .contact-cta__eyebrow,
+  .case-studies__eyebrow,
+  .performance__eyebrow,
+  .testimonials__eyebrow,
+  .team-section__eyebrow,
+  .faq__eyebrow,
+  .local-reach__eyebrow {
+    padding: 12px;
+    font-size: 14px;
   }
 }
