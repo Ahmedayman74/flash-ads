@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="dark.css" />
     <script src="script.js" defer></script>
+    <script src="dark.js" defer></script>
   </head>
   <body>
     <section class="hero" id="accueil">
@@ -239,7 +240,6 @@
           </article>
         </div>
       </div>
-      <div class="section-ambient-glow" aria-hidden="true"></div>
     </section>
 
     <section class="client-story" id="relations-clients" aria-labelledby="client-story-title">
@@ -401,6 +401,217 @@
           </article>
         </div>
 
+      </div>
+    </section>
+
+    <section class="service-explorer" aria-label="Exploration des services">
+      <div class="service-explorer__inner">
+        <div class="service-explorer__layout" data-service-explorer>
+          <div class="service-explorer__steps" aria-label="Catégories de services">
+            <button
+              class="service-explorer__step is-active"
+              type="button"
+              data-service-step="seo"
+              aria-controls="service-explorer-panel-seo"
+              aria-current="true"
+            >
+              <span class="service-explorer__step-icon" aria-hidden="true">
+                <img src="assets/service-shape-grid.svg" alt="" />
+              </span>
+              <span class="service-explorer__step-copy">
+                <strong>SEO &amp; Référencement</strong>
+              </span>
+              <span class="service-explorer__step-arrow" aria-hidden="true">↘</span>
+            </button>
+
+            <button
+              class="service-explorer__step"
+              type="button"
+              data-service-step="ads"
+              aria-controls="service-explorer-panel-ads"
+              aria-current="false"
+            >
+              <span class="service-explorer__step-icon" aria-hidden="true">
+                <img src="assets/service-shape-triangle.svg" alt="" />
+              </span>
+              <span class="service-explorer__step-copy">
+                <strong>Google Ads &amp; Social Ads</strong>
+              </span>
+              <span class="service-explorer__step-arrow" aria-hidden="true">↘</span>
+            </button>
+
+            <button
+              class="service-explorer__step"
+              type="button"
+              data-service-step="content"
+              aria-controls="service-explorer-panel-content"
+              aria-current="false"
+            >
+              <span class="service-explorer__step-icon" aria-hidden="true">
+                <img src="assets/service-shape-hourglass.svg" alt="" />
+              </span>
+              <span class="service-explorer__step-copy">
+                <strong>Contenu &amp; Copywriting</strong>
+              </span>
+              <span class="service-explorer__step-arrow" aria-hidden="true">↘</span>
+            </button>
+
+            <button
+              class="service-explorer__step"
+              type="button"
+              data-service-step="web"
+              aria-controls="service-explorer-panel-web"
+              aria-current="false"
+            >
+              <span class="service-explorer__step-icon" aria-hidden="true">
+                <img src="assets/service-shape-moon.svg" alt="" />
+              </span>
+              <span class="service-explorer__step-copy">
+                <strong>Création web &amp; Design</strong>
+              </span>
+              <span class="service-explorer__step-arrow" aria-hidden="true">↘</span>
+            </button>
+
+            <button
+              class="service-explorer__step"
+              type="button"
+              data-service-step="brand"
+              aria-controls="service-explorer-panel-brand"
+              aria-current="false"
+            >
+              <span class="service-explorer__step-icon" aria-hidden="true">
+                <img src="assets/service-shape-star.svg" alt="" />
+              </span>
+              <span class="service-explorer__step-copy">
+                <strong>Marketing &amp; Image de marque</strong>
+              </span>
+              <span class="service-explorer__step-arrow" aria-hidden="true">↘</span>
+            </button>
+          </div>
+
+          <div class="service-explorer__stage" aria-live="polite">
+            <article
+              class="service-explorer__panel is-active"
+              id="service-explorer-panel-seo"
+              data-service-panel="seo"
+              aria-hidden="false"
+            >
+              <header class="service-explorer__panel-header">
+                <span class="service-explorer__panel-icon" aria-hidden="true">
+                  <img src="assets/service-shape-grid.svg" alt="" />
+                </span>
+                <div>
+                  <h3>SEO &amp; Référencement</h3>
+                </div>
+              </header>
+              <nav class="service-explorer__links" aria-label="Liens SEO et référencement">
+                <a href="/agence-seo-suisse/"><span>Agence SEO Suisse</span><span>↗</span></a>
+                <a href="/agence-seo-lausanne/"><span>Agence SEO Lausanne</span><span>↗</span></a>
+                <a href="/consultant-seo-suisse/"><span>Consultant SEO</span><span>↗</span></a>
+                <a href="/agence-geo-suisse/"><span>Agence GEO</span><span>↗</span></a>
+                <a href="/agence-netlinking/"><span>Netlinking</span><span>↗</span></a>
+                <a href="/agence-seo-ecommerce/"><span>SEO e-commerce</span><span>↗</span></a>
+                <a href="/formation-seo/"><span>Formation SEO</span><span>↗</span></a>
+              </nav>
+            </article>
+
+            <article
+              class="service-explorer__panel"
+              id="service-explorer-panel-ads"
+              data-service-panel="ads"
+              aria-hidden="true"
+            >
+              <header class="service-explorer__panel-header">
+                <span class="service-explorer__panel-icon" aria-hidden="true">
+                  <img src="assets/service-shape-triangle.svg" alt="" />
+                </span>
+                <div>
+                  <h3>Google Ads &amp; Social Ads</h3>
+                </div>
+              </header>
+              <nav class="service-explorer__links" aria-label="Liens Google Ads et Social Ads">
+                <a href="/agence-google-ads/"><span>Google Ads</span><span>↗</span></a>
+                <a href="/agence-facebook-ads/"><span>Facebook Ads</span><span>↗</span></a>
+                <a href="/agence-instagram-ads/"><span>Instagram Ads</span><span>↗</span></a>
+                <a href="/agence-tiktok-ads/"><span>TikTok Ads</span><span>↗</span></a>
+                <a href="/agence-linkedin-ads/"><span>LinkedIn Ads</span><span>↗</span></a>
+                <a href="/agence-google-shopping/"><span>Google Shopping</span><span>↗</span></a>
+                <a href="/formation-google-ads/"><span>Formation Google Ads</span><span>↗</span></a>
+              </nav>
+            </article>
+
+            <article
+              class="service-explorer__panel"
+              id="service-explorer-panel-content"
+              data-service-panel="content"
+              aria-hidden="true"
+            >
+              <header class="service-explorer__panel-header">
+                <span class="service-explorer__panel-icon" aria-hidden="true">
+                  <img src="assets/service-shape-hourglass.svg" alt="" />
+                </span>
+                <div>
+                  <h3>Contenu &amp; Copywriting</h3>
+                </div>
+              </header>
+              <nav class="service-explorer__links" aria-label="Liens contenu et copywriting">
+                <a href="/agence-copywriting/"><span>Copywriting</span><span>↗</span></a>
+                <a href="/agence-content-marketing/"><span>Content marketing</span><span>↗</span></a>
+                <a href="/agence-redaction-web/"><span>Rédaction web</span><span>↗</span></a>
+              </nav>
+            </article>
+
+            <article
+              class="service-explorer__panel"
+              id="service-explorer-panel-web"
+              data-service-panel="web"
+              aria-hidden="true"
+            >
+              <header class="service-explorer__panel-header">
+                <span class="service-explorer__panel-icon" aria-hidden="true">
+                  <img src="assets/service-shape-moon.svg" alt="" />
+                </span>
+                <div>
+                  <h3>Création web &amp; Design</h3>
+                </div>
+              </header>
+              <nav class="service-explorer__links" aria-label="Liens création web et design">
+                <a href="/creation-site-internet-suisse-romande/"><span>Création de site internet</span><span>↗</span></a>
+                <a href="/agence-ux-design/"><span>UX Design</span><span>↗</span></a>
+                <a href="/creation-logo-vaud/"><span>Création de logo</span><span>↗</span></a>
+                <a href="/agence-developpement-application-mobile/"><span>Application mobile</span><span>↗</span></a>
+              </nav>
+            </article>
+
+            <article
+              class="service-explorer__panel"
+              id="service-explorer-panel-brand"
+              data-service-panel="brand"
+              aria-hidden="true"
+            >
+              <header class="service-explorer__panel-header">
+                <span class="service-explorer__panel-icon" aria-hidden="true">
+                  <img src="assets/service-shape-star.svg" alt="" />
+                </span>
+                <div>
+                  <h3>Marketing &amp; Image de marque</h3>
+                </div>
+              </header>
+              <nav class="service-explorer__links" aria-label="Liens marketing et image de marque">
+                <a href="/agence-marketing-b2b/"><span>Marketing B2B</span><span>↗</span></a>
+                <a href="/agence-marketing-immobilier/"><span>Marketing immobilier</span><span>↗</span></a>
+                <a href="/agence-marketing-tourisme/"><span>Marketing tourisme</span><span>↗</span></a>
+                <a href="/agence-marketing-luxe/"><span>Marketing luxe</span><span>↗</span></a>
+                <a href="/agence-publicite-lausanne/"><span>Publicité Lausanne</span><span>↗</span></a>
+                <a href="/agence-e-reputation/"><span>E-réputation</span><span>↗</span></a>
+                <a href="/agence-marketing-automation/"><span>Marketing automation</span><span>↗</span></a>
+                <a href="/expert-google-analytics/"><span>Expert Google Analytics</span><span>↗</span></a>
+                <a href="/video-corporate/"><span>Vidéo corporate</span><span>↗</span></a>
+                <a href="/motion-design/"><span>Motion design</span><span>↗</span></a>
+              </nav>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -931,7 +1142,6 @@
           </article>
         </div>
       </div>
-      <div class="section-ambient-glow" aria-hidden="true"></div>
     </section>
 
     <section class="team-section" aria-labelledby="team-section-title">
@@ -988,7 +1198,6 @@
           </div>
         </div>
       </div>
-      <div class="section-ambient-glow" aria-hidden="true"></div>
     </section>
 
     <section class="faq" aria-labelledby="faq-title">
@@ -1095,7 +1304,6 @@
           </details>
         </div>
       </div>
-      <div class="section-ambient-glow" aria-hidden="true"></div>
     </section>
 
     <section class="local-reach" aria-labelledby="local-reach-title">

@@ -339,32 +339,47 @@
 /* ============================================================
    8. HERO BACKGROUND
    ------------------------------------------------------------
-   Uses the supplied violet-to-black gradient as a separate
-   pseudo-element so its offset and scale can be tuned without
-   moving the hero content or changing the hero's black canvas.
+   Uses two oversized circular purple washes like the reference:
+   one enters from the upper-right and another from the lower-left.
+   Their overflow continues into the next section instead of ending
+   on a hard horizontal edge.
    ============================================================ */
 
 .hero {
-  --hero-background-top: -25%;
-  --hero-background-left: 50%;
-  --hero-background-width: 100%;
-  --hero-background-height: 100%;
-
+  overflow: visible;
   background-color: var(--color-background);
   background-image: none;
 }
 
-.hero::before {
+.hero::before,
+.hero::after {
   position: absolute;
   z-index: 0;
-  top: var(--hero-background-top);
-  left: var(--hero-background-left);
-  width: var(--hero-background-width);
-  height: var(--hero-background-height);
-  background: url("assets/hero-background-purple-v4.png") top center / cover no-repeat;
+  width: clamp(72rem, 100vw, 104rem);
+  height: clamp(72rem, 100vw, 104rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgb(160 116 255 / 0.2) 0%,
+    rgb(124 57 254 / 0.12) 38%,
+    rgb(124 57 254 / 0.04) 58%,
+    transparent 74%
+  );
   content: "";
+  filter: blur(36px);
   pointer-events: none;
-  transform: translateX(-50%);
+}
+
+.hero::before {
+  top: 18%;
+  right: 0;
+  transform: translate(40%, -50%);
+}
+
+.hero::after {
+  bottom: 0;
+  left: 0;
+  transform: translate(-40%, 45%);
 }
 
 .hero__inner {
@@ -378,23 +393,22 @@
   }
 
   .hero h1 {
-    font-size: 75px;
+    font-size: 60px;
   }
 }
 
-/* Match the body through most of the footer, then introduce the
-   violet glow only at its lower edge. This also removes the
-   light-theme footer photograph in the dark version. */
+@media (max-width: 600px) {
+  .hero::before,
+  .hero::after {
+    width: 42rem;
+    height: 42rem;
+  }
+}
+
+/* Let the page-wide purple wash continue through the footer. */
 .site-footer {
-  background-color: var(--color-background);
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-background) 0%,
-    rgb(3 3 8) 73%,
-    rgb(55 20 125) 100%
-  );
-  background-position: center;
-  background-size: 100% 100%;
+  background-color: transparent;
+  background-image: none;
 }
 
 /* ============================================================
@@ -529,8 +543,13 @@
   row-gap: 0.75rem;
 }
 
+.advantage-card h4 {
+  font-size: 26px;
+}
+
 .advantage-card > p {
   margin-top: 0;
+  font-size: 15px;
 }
 
 .advantage-card:nth-child(1) .advantage-card__icon,
@@ -681,15 +700,18 @@
 }
 
 /* ============================================================
-   11. PREMIUM AMBIENT GLOWS
-   ------------------------------------------------------------
-   A small number of low-opacity glows creates depth without
-   turning every section into a separate coloured band.
+   11. DARK CANVAS
    ============================================================ */
 
-html,
-body {
+html {
   background-color: #000;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: #000;
+  background-image: none;
 }
 
 html,
@@ -697,9 +719,8 @@ body {
   overflow-x: clip;
 }
 
-/* Agenly keeps the page colour on one outer wrapper. Its
-   individual sections are transparent, allowing an absolute
-   glow from one section to remain visible beneath the next. */
+/* Keep the page colour on one outer wrapper. Individual sections
+   remain transparent so the continuous purple wash stays visible. */
 .trust,
 .approach,
 .client-story,
@@ -727,29 +748,6 @@ body {
   overflow: visible;
 }
 
-/* Real DOM glow element based on the Framer reference. It is
-   anchored below each section, clipped by that section, and
-   stays underneath all content. */
-.section-ambient-glow {
-  position: absolute;
-  z-index: 1;
-  bottom: -192px;
-  left: -10%;
-  width: 2000%;
-  height: 31rem;
-  overflow: hidden;
-  flex: none;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(124 57 254 / 64%) 0%,
-    rgb(55 20 125 / 0.3) 34%,
-    rgb(0 0 0 / 0) 74%
-  );
-  filter: blur(100px);
-  pointer-events: none;
-  will-change: var(--framer-will-change-effect-override, transform);
-}
-
 .approach__inner,
 .services__inner,
 .contact-cta__inner,
@@ -772,7 +770,7 @@ body {
   min-height: 0;
   padding-block: clamp(6rem, 9vw, 8rem);
   color: #3f3f46;
-  background-color: var(--color-background);
+  background-color: transparent;
   background-image: none;
 }
 
@@ -1350,7 +1348,7 @@ h6 {
    ------------------------------------------------------------
    Most sections now share the same black canvas, so the large
    light-theme gutters are unnecessary. A compact vertical rhythm
-   and one consistent boundary glow separate content groups.
+   keeps the content groups connected.
    ============================================================ */
 
 .approach,
@@ -1371,40 +1369,7 @@ h6 {
   padding-block: clamp(4.5rem, 6vw, 6rem);
 }
 
-/* Replace the few scattered DOM glows with one predictable glow
-   centered on every boundary between dark content sections. */
-.section-ambient-glow {
-  display: none;
-}
-
-.approach::after,
-.services::after,
-.case-studies::after,
-.performance::after,
-.testimonials::after,
-.team-section::after,
-.faq::after {
-  position: absolute;
-  z-index: 1;
-  bottom: -4rem;
-  left: 50%;
-  width: 2000%;
-  height: 31rem;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(124 57 254 / 64%) 0%,
-    rgb(55 20 125 / 0.3) 34%,
-    rgb(0 0 0 / 0) 74%
-  );
-  content: "";
-  filter: blur(100px);
-  opacity: 0.9;
-  pointer-events: none;
-  transform: translateX(-50%);
-}
-
-/* Keep the local-reach section clean and compact, then move its
-   ambient light into the centre of the final expertise CTA. */
+/* Keep the local-reach section compact before the final CTA. */
 .local-reach {
   padding-bottom: 0;
 }
@@ -1416,65 +1381,10 @@ h6 {
   overflow: visible;
 }
 
-.expertise-cta::before {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 2000%;
-  height: 31rem;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(124 57 254 / 64%) 0%,
-    rgb(55 20 125 / 0.3) 34%,
-    rgb(0 0 0 / 0) 74%
-  );
-  content: "";
-  filter: blur(100px);
-  opacity: 0.9;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.expertise-cta__inner {
-  z-index: 2;
-}
-
-.site-footer__inner {
-  padding-top: 0;
-}
-
-/* The advantages/client-story boundary needs one glow that spans
-   both sections. A glow owned only by .approach is painted beneath
-   the following section and appears sharply cut at the boundary. */
-.approach::after {
-  display: none;
-}
-
 .client-story {
   position: relative;
   isolation: isolate;
   overflow: visible;
-}
-
-.client-story::before {
-  position: absolute;
-  z-index: 1;
-  top: -6rem;
-  left: 50%;
-  width: 2000%;
-  height: 31rem;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(124 57 254 / 64%) 0%,
-    rgb(55 20 125 / 0.3) 34%,
-    rgb(0 0 0 / 0) 74%
-  );
-  content: "";
-  filter: blur(100px);
-  opacity: 0.9;
-  pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .client-story__inner {
@@ -1490,9 +1400,14 @@ h6 {
 .testimonials__inner,
 .team-section__inner,
 .faq__inner,
-.local-reach__inner {
+.local-reach__inner,
+.expertise-cta__inner {
   position: relative;
   z-index: 2;
+}
+
+.site-footer__inner {
+  padding-top: 0;
 }
 
 /* Team section: keep the page canvas dark and lift only the main
@@ -1680,131 +1595,13 @@ h6 {
     padding-bottom: 0;
   }
 
-  .approach::after,
-  .services::after,
-  .case-studies::after,
-  .performance::after,
-  .testimonials::after,
-  .team-section::after,
-  .faq::after,
-  .local-reach::after {
-    bottom: -3rem;
-    height: 31rem;
-    filter: blur(100px);
-  }
-
-  .client-story::before {
-    top: -4rem;
-    height: 31rem;
-    filter: blur(100px);
-  }
-}
-
-/* Keep the Services glow inside the section instead of anchoring
-   it to the lower boundary like the other transition glows. */
-.services::after {
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
-}
-
-/* Premium glow rhythm from case studies onward: fewer accents,
-   asymmetric pools of light, and more negative space between them. */
-.performance::after,
-.team-section::after {
-  display: none;
-}
-
-.case-studies::after {
-  bottom: -8rem;
-  left: 38%;
-  width: min(82vw, 72rem);
-  height: 29rem;
-  background: radial-gradient(
-    ellipse at 42% 50%,
-    rgb(124 57 254 / 0.58) 0%,
-    rgb(78 35 168 / 0.26) 36%,
-    rgb(0 0 0 / 0) 78%
-  );
-  filter: blur(78px);
-  opacity: 0.78;
-  transform: translateX(-50%);
-}
-
-.testimonials::after {
-  right: -6rem;
-  bottom: -7rem;
-  left: auto;
-  width: min(72vw, 64rem);
-  height: 32rem;
-  background: radial-gradient(
-    ellipse at 68% 48%,
-    rgb(145 89 255 / 0.5) 0%,
-    rgb(55 20 125 / 0.22) 39%,
-    rgb(0 0 0 / 0) 79%
-  );
-  filter: blur(88px);
-  opacity: 0.72;
-  transform: none;
-}
-
-/* One restrained accent remains across the final four sections.
-   The final Expertise section deliberately has no glow. */
-.faq::after {
-  display: block;
-  top: -5rem;
-  bottom: auto;
-  left: -7rem;
-  width: min(82vw, 76rem);
-  height: 21rem;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(124 57 254 / 0.42) 0%,
-    rgb(55 20 125 / 0.17) 40%,
-    rgb(0 0 0 / 0) 77%
-  );
-  filter: blur(68px);
-  opacity: 0.66;
-  transform: none;
-}
-
-.expertise-cta::before {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .case-studies::after {
-    bottom: -5rem;
-    left: -7rem;
-    width: min(118vw, 34rem);
-    height: 23rem;
-    filter: blur(60px);
-    transform: none;
-  }
-
-  .testimonials::after {
-    right: -10rem;
-    bottom: -6rem;
-    width: min(124vw, 36rem);
-    height: 25rem;
-    filter: blur(66px);
-  }
-
-  .faq::after {
-    top: -3rem;
-    left: -9rem;
-    width: min(145vw, 40rem);
-    height: 17rem;
-    filter: blur(54px);
-  }
-
 }
 
 /* Let the project carousel break out to the right edge while its
    left edge remains aligned with the section container. */
 @media (min-width: 961px) {
   .project-showcase {
-    --slides-per-view: 1;
+    --slides-per-view: 2;
     width: calc(50% + 50vw);
   }
 
@@ -1817,7 +1614,7 @@ h6 {
   }
 
   .project-showcase .project-slide {
-    flex-basis: calc(66.6667% - 0.6667rem);
+    flex-basis: calc(40% - 0.8rem);
   }
 }
 
@@ -1835,5 +1632,637 @@ h6 {
   .local-reach__eyebrow {
     padding: 12px;
     font-size: 14px;
+  }
+}
+
+/* Keep every dark-mode section introduction on one type scale. */
+.approach__heading h3,
+.client-story__content h3,
+.services__heading h3,
+.contact-cta__content h3,
+.case-studies__heading h3,
+.performance__heading h3,
+.testimonials__heading h3,
+.team-section__content h3,
+.faq__intro > h3,
+.local-reach__content h3,
+.expertise-cta h2 {
+  font-size: 48px;
+  line-height: 1.05;
+}
+
+.approach__summary p,
+.client-story__quote > p,
+.services__summary,
+.contact-cta__bottom p,
+.case-studies__summary > p,
+.performance__copy > p,
+.testimonials__intro > p,
+.team-section__content > p,
+.faq__intro > p,
+.local-reach__content > p,
+.expertise-cta__content > p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   15. SCROLLING SERVICE EXPLORER — DARK CONCEPT
+   ============================================================ */
+
+.service-explorer {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(4rem, 5vw, 5rem) 0 clamp(5rem, 7vw, 7rem);
+  color: var(--color-on-dark);
+  background-color: transparent;
+}
+
+.service-explorer__inner {
+  width: min(100% - (2 * var(--container-gutter)), var(--container-width));
+  margin-inline: auto;
+}
+
+.service-explorer__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(22rem, 0.88fr);
+  align-items: end;
+  gap: clamp(3rem, 8vw, 8rem);
+}
+
+.service-explorer__eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 0;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.service-explorer__intro h2 {
+  max-width: 46rem;
+  color: var(--color-on-dark);
+  font-size: 48px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.service-explorer__intro > p {
+  max-width: 34rem;
+  color: rgb(255 255 255 / 0.66);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.service-explorer__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(22rem, 7fr);
+  align-items: start;
+  margin-top: 0;
+  gap: clamp(6rem, 10vw, 10rem);
+}
+
+.service-explorer__steps {
+  display: grid;
+  min-width: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.service-explorer__step {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 5.25rem;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.13);
+  color: rgb(255 255 255 / 0.42);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  column-gap: 1rem;
+  transition:
+    color 280ms ease,
+    background-color 280ms ease,
+    opacity 280ms ease;
+}
+
+.service-explorer__step:last-child {
+  border-bottom: 0;
+}
+
+.service-explorer__step::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  border-radius: 999px;
+  background-color: var(--color-button);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleY(0.25);
+  transition:
+    opacity 280ms ease,
+    transform 280ms ease;
+}
+
+.service-explorer__step:hover,
+.service-explorer__step:focus-visible,
+.service-explorer__step.is-active {
+  color: var(--color-on-dark);
+  background: linear-gradient(90deg, rgb(124 57 254 / 0.12), transparent 78%);
+}
+
+.service-explorer__step:focus-visible {
+  outline: 2px solid rgb(145 89 255 / 0.8);
+  outline-offset: -2px;
+}
+
+.service-explorer__step.is-active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.service-explorer__step-icon,
+.service-explorer__panel-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 1rem;
+  background: rgb(55 20 125) url("assets/aheAncw9JosigfpfeCc2rEouIo.webp") center / cover
+    no-repeat;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.service-explorer__step-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  opacity: 0.54;
+  transition:
+    opacity 280ms ease,
+    transform 280ms ease;
+}
+
+.service-explorer__step-icon img,
+.service-explorer__panel-icon img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+.service-explorer__step.is-active .service-explorer__step-icon,
+.service-explorer__step:hover .service-explorer__step-icon {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.service-explorer__step-copy {
+  display: grid;
+  align-self: center;
+  gap: 0.55rem;
+}
+
+.service-explorer__step-copy > span {
+  color: rgb(255 255 255 / 0.42);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-explorer__step-copy strong {
+  color: currentColor;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.service-explorer__step-copy small {
+  max-width: 30rem;
+  color: rgb(255 255 255 / 0.48);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.service-explorer__step-arrow {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 50%;
+  color: rgb(255 255 255 / 0.46);
+  transition:
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms ease;
+}
+
+.service-explorer__step.is-active .service-explorer__step-arrow {
+  border-color: rgb(145 89 255 / 0.7);
+  color: var(--color-on-dark);
+  transform: rotate(-45deg);
+}
+
+.service-explorer__stage {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  min-height: 28rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2rem;
+  background-color: var(--color-surface);
+  background-image: none;
+  box-shadow: none;
+}
+
+.service-explorer__panel {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1rem);
+  visibility: hidden;
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease,
+    visibility 320ms ease;
+}
+
+.service-explorer__panel.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.service-explorer__panel-header {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding-bottom: 0;
+  border-bottom: 0;
+  gap: 1.75rem;
+}
+
+.service-explorer__panel-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 3.25rem;
+}
+
+.service-explorer__panel-icon img {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.service-explorer__panel-header > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.service-explorer__panel h3 {
+  color: var(--color-on-dark);
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.service-explorer__panel > p {
+  max-width: 36rem;
+  margin-top: 1.75rem;
+  color: rgb(255 255 255 / 0.58);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.service-explorer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  padding-top: 3rem;
+  gap: 0 1.5rem;
+}
+
+.service-explorer__links a {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.72);
+  font-size: 15px;
+  gap: 1rem;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.service-explorer__links a > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-explorer__links a > span:last-child {
+  flex: 0 0 auto;
+  color: #fff;
+  transition: transform 180ms ease;
+}
+
+.service-explorer__links a:hover,
+.service-explorer__links a:focus-visible {
+  border-color: rgb(145 89 255 / 0.7);
+  color: var(--color-on-dark);
+}
+
+.service-explorer__links a:hover > span:last-child,
+.service-explorer__links a:focus-visible > span:last-child {
+  transform: translate(0.2rem, -0.2rem);
+}
+
+@media (max-width: 1050px) {
+  .service-explorer__layout {
+    grid-template-columns: minmax(17rem, 13fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+
+  .service-explorer__step {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    padding-inline: 1rem;
+    column-gap: 1rem;
+  }
+
+  .service-explorer__step-arrow {
+    display: none;
+  }
+
+  .service-explorer__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-explorer__stage {
+    min-height: 36rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .service-explorer__intro {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.75rem;
+  }
+
+  .service-explorer__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .service-explorer__steps {
+    grid-template-columns: repeat(5, minmax(17rem, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .service-explorer__steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-explorer__step {
+    min-height: 7rem;
+    scroll-snap-align: start;
+  }
+
+  .service-explorer__stage {
+    position: relative;
+    top: auto;
+    min-height: 42rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-explorer {
+    padding-block: 4.5rem 6rem;
+  }
+
+  .service-explorer__eyebrow {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .service-explorer__stage {
+    min-height: 46rem;
+    border-radius: 1.5rem;
+  }
+
+  .service-explorer__panel {
+    padding: 1.5rem;
+  }
+
+  .service-explorer__panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .service-explorer__step-copy strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-explorer__step,
+  .service-explorer__step::before,
+  .service-explorer__step-icon,
+  .service-explorer__step-arrow,
+  .service-explorer__panel,
+  .service-explorer__links a,
+  .service-explorer__links a > span:last-child {
+    transition: none;
+  }
+}
+
+/* Directional circular washes overlap section boundaries. Purple is
+   slightly lightened while staying within the active-row colour family. */
+.services__grid {
+  display: none;
+}
+
+section,
+.site-footer {
+  position: relative;
+}
+
+section > *,
+.site-footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.approach {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+  background-image: none;
+}
+
+.client-story,
+.services,
+.service-explorer,
+.contact-cta,
+.case-studies,
+.performance,
+.testimonials,
+.team-section,
+.faq,
+.local-reach,
+.expertise-cta,
+.site-footer {
+  position: relative;
+  isolation: auto;
+  overflow: visible;
+  background-image: none;
+}
+
+.client-story::before,
+.services::before,
+.service-explorer::before,
+.contact-cta::before,
+.case-studies::before,
+.performance::before,
+.testimonials::before,
+.team-section::before,
+.faq::before,
+.local-reach::before,
+.expertise-cta::before,
+.site-footer::before {
+  position: absolute;
+  z-index: 0;
+  width: clamp(72rem, 100vw, 104rem);
+  height: clamp(72rem, 100vw, 104rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgb(160 116 255 / 0.2) 0%,
+    rgb(124 57 254 / 0.12) 38%,
+    rgb(124 57 254 / 0.04) 58%,
+    transparent 74%
+  );
+  content: "";
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+/* Alternate large circles between the left and right edges. Keeping
+   40% outside the viewport leaves roughly 60% of each circle visible. */
+.client-story::before,
+.service-explorer::before,
+.case-studies::before,
+.testimonials::before,
+.faq::before,
+.expertise-cta::before {
+  top: 50%;
+  left: 0;
+  transform: translate(-40%, -50%);
+}
+
+/* Keep the first wash below the clean approach section. */
+.client-story::before {
+  top: 68%;
+}
+
+.services::before,
+.contact-cta::before,
+.performance::before,
+.team-section::before,
+.local-reach::before,
+.site-footer::before {
+  top: 50%;
+  right: 0;
+  transform: translate(40%, -50%);
+}
+
+.client-story__inner,
+.services__inner,
+.service-explorer__inner,
+.contact-cta__inner,
+.case-studies__inner,
+.performance__inner,
+.testimonials__inner,
+.team-section__inner,
+.faq__inner,
+.local-reach__inner,
+.expertise-cta__inner,
+.site-footer__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* The oversized footer circle must not create scrollable space below
+   the page. It remains visible inside the footer and clips at its end. */
+.site-footer {
+  overflow: clip;
+}
+
+@media (max-width: 600px) {
+  .client-story::before,
+  .services::before,
+  .service-explorer::before,
+  .contact-cta::before,
+  .case-studies::before,
+  .performance::before,
+  .testimonials::before,
+  .team-section::before,
+  .faq::before,
+  .local-reach::before,
+  .expertise-cta::before,
+  .site-footer::before {
+    width: 42rem;
+    height: 42rem;
+  }
+
+  .client-story::before,
+  .service-explorer::before,
+  .case-studies::before,
+  .testimonials::before,
+  .faq::before,
+  .expertise-cta::before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    transform: translate(-40%, -50%);
+  }
+
+  .client-story::before {
+    top: 68%;
+  }
+
+  .services::before,
+  .contact-cta::before,
+  .performance::before,
+  .team-section::before,
+  .local-reach::before,
+  .site-footer::before {
+    top: 50%;
+    bottom: auto;
+    right: 0;
+    transform: translate(40%, -50%);
   }
 }
