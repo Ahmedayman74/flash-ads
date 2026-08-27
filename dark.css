@@ -360,9 +360,9 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
-    rgb(160 116 255 / 0.2) 0%,
-    rgb(124 57 254 / 0.12) 38%,
-    rgb(124 57 254 / 0.04) 58%,
+    rgb(160 116 255 / 0.32) 0%,
+    rgb(124 57 254 / 0.2) 38%,
+    rgb(124 57 254 / 0.08) 58%,
     transparent 74%
   );
   content: "";
@@ -549,7 +549,7 @@
 
 .advantage-card > p {
   margin-top: 0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .advantage-card:nth-child(1) .advantage-card__icon,
@@ -1439,6 +1439,78 @@ h6 {
   color: #62626b;
 }
 
+/* Match the final expertise CTA to the same light editorial surface
+   used by the client-story and team panels. */
+.expertise-cta__inner {
+  border: 1px solid var(--color-light-border);
+  color: #5f5f68;
+  background-color: var(--color-light-surface);
+  box-shadow: 0 1.25rem 3.5rem rgb(55 20 125 / 0.12);
+}
+
+.expertise-cta h2 {
+  color: #111114;
+}
+
+.expertise-cta__content > p {
+  color: #62626b;
+}
+
+.expertise-cta__links a {
+  color: #18181b;
+}
+
+.expertise-cta__links a:hover {
+  color: var(--color-button);
+}
+
+.expertise-cta__links a > span:last-child,
+.expertise-cta__links a:hover > span:last-child {
+  color: currentColor;
+}
+
+/* Present the complete performance section as a light editorial panel,
+   with slightly raised cards inside it. */
+.performance__inner {
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  border: 1px solid var(--color-light-border);
+  border-radius: 3rem;
+  color: #5f5f68;
+  background-color: var(--color-light-surface);
+  box-shadow: 0 1.25rem 3.5rem rgb(55 20 125 / 0.12);
+}
+
+.performance__eyebrow {
+  border-color: var(--color-light-border);
+  color: #18181b;
+}
+
+.performance__heading h3,
+.performance__copy strong,
+.performance-card h4,
+.performance-card__metric strong {
+  color: #18181b;
+}
+
+.performance__copy > p,
+.performance-card__content > p {
+  color: #62626b;
+}
+
+.performance-card {
+  border: 0;
+  background-color: var(--color-light-raised);
+  box-shadow: none;
+}
+
+.performance-card__metric::before {
+  background-color: var(--color-light-border);
+}
+
+.performance-card__metric span {
+  color: #6f6878;
+}
+
 .team-metric {
   border: 1px solid #e7e0ef;
   color: #18181b;
@@ -1595,6 +1667,11 @@ h6 {
     padding-bottom: 0;
   }
 
+  .performance__inner {
+    padding: 1.5rem;
+    border-radius: 1.75rem;
+  }
+
 }
 
 /* Let the project carousel break out to the right edge while its
@@ -1671,6 +1748,14 @@ h6 {
    ============================================================ */
 
 .service-explorer {
+  /* Sticky controls:
+     - Increase --explorer-sticky-top to pin the content lower on screen.
+     - Decrease it to pin closer to the header.
+     - Increase --explorer-scroll-distance to keep it pinned longer.
+     - Decrease it to move through the cards and release sooner. */
+  --explorer-sticky-top: 160px;
+  --explorer-scroll-distance: 64rem;
+
   position: relative;
   isolation: isolate;
   padding: clamp(4rem, 5vw, 5rem) 0 clamp(5rem, 7vw, 7rem);
@@ -1721,10 +1806,22 @@ h6 {
 
 .service-explorer__layout {
   display: grid;
-  grid-template-columns: minmax(0, 13fr) minmax(22rem, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   margin-top: 0;
   gap: clamp(6rem, 10vw, 10rem);
+}
+
+@media (min-width: 761px) {
+  .service-explorer__layout {
+    min-height: calc(100svh + var(--explorer-scroll-distance));
+  }
+
+  .service-explorer__steps {
+    position: sticky;
+    top: var(--explorer-sticky-top);
+    align-self: start;
+  }
 }
 
 .service-explorer__steps {
@@ -1780,14 +1877,15 @@ h6 {
 .service-explorer__step:focus-visible,
 .service-explorer__step.is-active {
   color: var(--color-on-dark);
-  background: linear-gradient(90deg, rgb(124 57 254 / 0.12), transparent 78%);
+  background: transparent;
 }
 
 .service-explorer__step:focus-visible {
-  outline: 2px solid rgb(145 89 255 / 0.8);
-  outline-offset: -2px;
+  outline: none;
 }
 
+.service-explorer__step:hover::before,
+.service-explorer__step:focus-visible::before,
 .service-explorer__step.is-active::before {
   opacity: 1;
   transform: scaleY(1);
@@ -1797,11 +1895,11 @@ h6 {
 .service-explorer__panel-icon {
   display: grid;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.16);
+  border: 0;
   border-radius: 1rem;
   background: rgb(55 20 125) url("assets/aheAncw9JosigfpfeCc2rEouIo.webp") center / cover
     no-repeat;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  box-shadow: none;
 }
 
 .service-explorer__step-icon {
@@ -1854,30 +1952,46 @@ h6 {
 }
 
 .service-explorer__step-arrow {
-  display: grid;
+  display: inline-flex;
   width: 2rem;
   height: 2rem;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 50%;
   color: rgb(255 255 255 / 0.46);
+  font-size: 0;
+  line-height: 0;
   transition:
     border-color 280ms ease,
     color 280ms ease,
     transform 280ms ease;
 }
 
+.service-explorer__step-arrow::before {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  content: "";
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .service-explorer__step.is-active .service-explorer__step-arrow {
   border-color: rgb(145 89 255 / 0.7);
   color: var(--color-on-dark);
-  transform: rotate(-45deg);
+  transform: none;
 }
 
 .service-explorer__stage {
   position: sticky;
-  top: 6.5rem;
+  top: var(--explorer-sticky-top);
   display: grid;
-  min-height: 28rem;
+  width: 90%;
+  min-height: 30rem;
+  justify-self: end;
   overflow: hidden;
   border: 0;
   border-radius: 2rem;
@@ -2000,7 +2114,7 @@ h6 {
 
 @media (max-width: 1050px) {
   .service-explorer__layout {
-    grid-template-columns: minmax(17rem, 13fr) minmax(0, 7fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4rem;
   }
 
@@ -2019,7 +2133,7 @@ h6 {
   }
 
   .service-explorer__stage {
-    min-height: 36rem;
+    min-height: 30rem;
   }
 }
 
@@ -2036,8 +2150,16 @@ h6 {
   }
 
   .service-explorer__steps {
-    grid-template-columns: repeat(5, minmax(17rem, 1fr));
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 0.75rem) / 1.2);
+    grid-auto-flow: column;
+    padding: 0;
     overflow-x: auto;
+    border-left: 0;
+    gap: 0.75rem;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 0;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -2046,15 +2168,53 @@ h6 {
     display: none;
   }
 
-  .service-explorer__step {
-    min-height: 7rem;
+  .service-explorer__step,
+  .service-explorer__step:last-child {
+    min-height: 6.25rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    padding: 1rem;
+    border: 0;
+    border-radius: 1.25rem;
+    background-color: rgb(18 19 19 / 0.88);
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+    column-gap: 1rem;
+  }
+
+  .service-explorer__step:hover,
+  .service-explorer__step:focus-visible,
+  .service-explorer__step.is-active {
+    background-color: rgb(18 19 19 / 0.88);
+  }
+
+  .service-explorer__step::before {
+    display: none;
+  }
+
+  .service-explorer__step-arrow {
+    display: none;
   }
 
   .service-explorer__stage {
     position: relative;
     top: auto;
-    min-height: 42rem;
+    width: 100%;
+    min-height: 0;
+    justify-self: stretch;
+  }
+
+  .service-explorer__panel {
+    display: none;
+    min-height: 0;
+  }
+
+  .service-explorer__panel.is-active {
+    display: flex;
+  }
+
+  .service-explorer__links {
+    margin-top: 4rem;
+    padding-top: 0;
   }
 }
 
@@ -2069,7 +2229,7 @@ h6 {
   }
 
   .service-explorer__stage {
-    min-height: 46rem;
+    min-height: 0;
     border-radius: 1.5rem;
   }
 
@@ -2083,7 +2243,7 @@ h6 {
   }
 
   .service-explorer__step-copy strong {
-    font-size: 22px;
+    font-size: 18px;
   }
 }
 
@@ -2095,6 +2255,30 @@ h6 {
   .service-explorer__panel,
   .service-explorer__links a,
   .service-explorer__links a > span:last-child {
+    transition: none;
+  }
+}
+
+/* Lightweight client-preview reveal: content fades in while the section
+   backgrounds and purple washes stay fixed in place. */
+.fade-reveal > * {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-reveal.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-reveal > *,
+  .fade-reveal.is-visible > * {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }
@@ -2160,9 +2344,9 @@ section > *,
   border-radius: 50%;
   background: radial-gradient(
     circle at center,
-    rgb(160 116 255 / 0.2) 0%,
-    rgb(124 57 254 / 0.12) 38%,
-    rgb(124 57 254 / 0.04) 58%,
+    rgb(160 116 255 / 0.32) 0%,
+    rgb(124 57 254 / 0.2) 38%,
+    rgb(124 57 254 / 0.08) 58%,
     transparent 74%
   );
   content: "";
@@ -2197,6 +2381,14 @@ section > *,
   top: 50%;
   right: 0;
   transform: translate(40%, -50%);
+}
+
+/* Start the footer circle at its soft outer edge so clipping the
+   footer does not create a horizontal colour seam at the top. */
+.site-footer::before {
+  top: 0;
+  bottom: auto;
+  transform: translate(40%, 0);
 }
 
 .client-story__inner,
@@ -2264,5 +2456,10 @@ section > *,
     bottom: auto;
     right: 0;
     transform: translate(40%, -50%);
+  }
+
+  .site-footer::before {
+    top: 0;
+    transform: translate(40%, 0);
   }
 }
