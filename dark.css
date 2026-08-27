@@ -51,6 +51,7 @@
   /* Bright editorial surfaces. A restrained violet cast keeps
      the light breaks connected to the brand without using pure white. */
   --color-light-surface: #f5f2fa;
+  --color-light-muted: #ece9f1;
   --color-light-raised: #fbf9fe;
   --color-light-border: #dcd5e7;
 
@@ -1476,7 +1477,7 @@ h6 {
   border: 1px solid var(--color-light-border);
   border-radius: 3rem;
   color: #5f5f68;
-  background-color: var(--color-light-surface);
+  background-color: var(--color-light-muted);
   box-shadow: 0 1.25rem 3.5rem rgb(55 20 125 / 0.12);
 }
 

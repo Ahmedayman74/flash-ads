@@ -1,4 +1,23 @@
 const serviceExplorers = document.querySelectorAll("[data-service-explorer]");
+const faqLists = document.querySelectorAll(".faq__list");
+
+faqLists.forEach((list) => {
+  const items = [...list.querySelectorAll("details")];
+
+  items.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) {
+        return;
+      }
+
+      items.forEach((otherItem) => {
+        if (otherItem !== item) {
+          otherItem.open = false;
+        }
+      });
+    });
+  });
+});
 
 const revealSections = document.querySelectorAll(".fade-reveal");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
